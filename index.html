@@ -29,24 +29,23 @@ main{max-width:560px;margin:0 auto;padding:18px 16px 40px}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;background:var(--card);padding:12px;border-radius:22px;box-shadow:0 8px 30px rgb(0 40 70 / .12);border:1px solid var(--line)}
 .tile{position:relative;aspect-ratio:1;border-radius:12px;border:0;padding:5px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer;color:#fff;transition:transform .12s;overflow-wrap:break-word;hyphens:auto}
 .tile:active{transform:scale(.96)}
-.tile b{font-size:clamp(13px,3.3vw,16px);line-height:1.15;font-weight:700}
-.tile small{font-size:13px;font-weight:400;line-height:1.1;margin-top:2px;opacity:.95}
+.tile b{font-size:clamp(12px,3vw,15px);line-height:1.15;font-weight:700}
+.tile small{font-size:12px;font-weight:400;line-height:1.1;margin-top:2px;opacity:.95}
 @media(max-width:460px){.tile small:not(.k){display:none}}
-.tile.on::after{content:"";position:absolute;inset:14%;border-radius:50%;background:rgb(255 255 255 / .38);border:4px solid rgb(255 255 255 / .9);animation:pop .25s ease-out}
+.tile.on,.half.on{background:#1c262e!important;color:#fff!important}
+.tile.free.on{background:#fff!important;color:#2a2100!important}
 .tile.free{border:2px solid #b9cfdc;cursor:default}
-.tile.lt.on::after{background:rgb(0 0 0 / .08);border-color:rgb(0 0 0 / .5)}
-.tile.free.on::after{background:rgb(10 124 194 / .12);border-color:#0a7cc2}
 .key i{border:1px solid var(--line)}
-.tile.win,.split.win{box-shadow:0 0 0 4px #ffd23f}
+.split.win{box-shadow:0 0 0 4px #ffd23f}
+.tile.on.win{box-shadow:0 0 0 4px #ffd23f}
+.mk{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
 .split{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;padding:0;border:0;min-height:0}
-.half{position:absolute;inset:0;border:0;border-radius:0;padding:7px;min-height:0;display:flex;font:700 clamp(13px,3.3vw,16px)/1.1 Lato,system-ui,sans-serif;cursor:pointer}
-.half span{display:block;max-width:72%}
-.half small{display:block;font:400 13px/1.1 Lato,system-ui,sans-serif;margin-top:2px;opacity:.95}
+.half{position:absolute;inset:0;border:0;border-radius:0;padding:5px;min-height:0;display:flex;font:700 clamp(11px,2.9vw,15px)/1.1 Lato,system-ui,sans-serif;cursor:pointer}
+.half span{display:block;max-width:80%}
+.half.b span{max-width:none}
+.half small{display:block;font:400 11px/1.1 Lato,system-ui,sans-serif;margin-top:2px;opacity:.95}
 .half.a{clip-path:polygon(0 0,100% 0,0 100%);align-items:flex-start;justify-content:flex-start;text-align:left}
 .half.b{clip-path:polygon(100% 0,100% 100%,0 100%);align-items:flex-end;justify-content:flex-end;text-align:right}
-.half.on::after{content:"✓";position:absolute;font:900 clamp(22px,6vw,34px)/1 Lato,sans-serif;opacity:.85;animation:pop .25s ease-out}
-.half.a.on::after{left:22%;top:30%}
-.half.b.on::after{right:22%;bottom:30%}
 .split::before{content:"";position:absolute;inset:0;background:linear-gradient(to bottom right,transparent calc(50% - 1.5px),#fff calc(50% - 1.5px),#fff calc(50% + 1.5px),transparent calc(50% + 1.5px));z-index:2;pointer-events:none}
 @keyframes pop{from{transform:scale(.3);opacity:0}}
 #msg{display:flex;align-items:center;justify-content:center;min-height:58px;margin:0 0 12px;padding:8px 12px;border-radius:16px;background:#ffd23f;color:#2a2100;font:900 clamp(26px,7vw,36px) Lato,system-ui,sans-serif;box-shadow:0 6px 20px rgb(0 40 70 / .15)}
@@ -86,18 +85,18 @@ main{max-width:560px;margin:0 auto;padding:18px 16px 40px}
 
 <script>
 {
-const RR={n:"Rapid Response",s:"",pre:"1x",full:"Rapid Response",m:"Rapid response team",c:"#0b6e8a"};
+const RR={n:"Rapid<br>Response",s:"",pre:"1x",full:"Rapid Response",m:"Rapid response team",c:"#0b6e8a"};
 const SQ=[
   {split:[{n:"Red",s:"Fire",full:"Code Red",m:"Fire",c:"#d62828"},RR]},
   {split:[{n:"Orange",s:"Chem spill",full:"Code Orange",m:"Chemical spill",c:"#e8710a"},RR]},
   {split:[{n:"Yellow",s:"Bomb threat",full:"Code Yellow",m:"Bomb threat",c:"#f2c200",dark:1},RR]},
-  {split:[{n:"Blue",s:'<svg viewBox="0 0 16 16" width="1em" height="1em" style="vertical-align:-2px" aria-label="no"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.4 3.4 12.6 12.6" stroke="currentColor" stroke-width="2"/></svg> heartbeat',full:"Code Blue",m:"Not breathing, no heartbeat",c:"#1d5fd1"},RR]},
+  {split:[{n:"Blue",s:"Cardiac<br>arrest",full:"Code Blue",m:"Not breathing, no heartbeat",c:"#1d5fd1"},RR]},
   {split:[{n:"Triage",s:"Natural<br>disaster",full:"Code Triage",m:"Intake for natural disaster",c:"#0f8a5f"},RR]},
   {split:[{n:"Pink",s:"Missing<br>child",full:"Code Pink",m:"Missing infant or child",c:"#e0458f"},RR]},
   {split:[{n:"Sepsis",s:"Sepsis alert",full:"Code Sepsis",m:"Sepsis alert",c:"#7a2d3b"},RR]},
   {split:[{n:"Purple",s:"Out of beds",full:"Code Purple",m:"Out of beds",c:"#7340c2"},RR]},
   {split:[{n:"Gray",s:"Combative",full:"Code Gray",m:"Combative person",c:"#6b7480"},RR]},
-  {split:[{n:"Stroke",s:"Stroke alert",full:"Code Stroke",m:"Stroke alert",c:"#203a5c"},RR]},
+  {split:[{n:"Stroke",s:"Stroke alert",full:"Code Stroke",m:"Stroke alert",c:"#5a9bd5"},RR]},
   {n:"Snacks",m:"Feed the nurses",c:"#ffd6a5",dark:1},
   {n:"Preferred Seating",m:"",c:"#2a9d8f"},
   {n:"FREE",m:"Hide ducks",c:"#ffffff",dark:1,k:1,free:1},
@@ -110,6 +109,7 @@ const grid=document.getElementById('grid'),msg=document.getElementById('msg');
 const KEY='alzBingo4x4allrr';
 const FI=SQ.findIndex(d=>d.free);
 let card,marks,num,won=0;
+const MK=p=>`<svg class="mk" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="${p}" fill="none" stroke="#0f2533" stroke-width="8" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>`;
 const isOn=i=>Array.isArray(marks[i])?marks[i][0]||marks[i][1]:marks[i];
 const fresh=()=>card.map(k=>SQ[k].split?[false,false]:!!SQ[k].free);
 
